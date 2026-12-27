@@ -7,9 +7,11 @@
     "start": "electron .",
     "dist": "electron-builder --win"
   },
+  "author": "wolt6777-bit",
   "build": {
     "appId": "com.local.mcbotgui",
     "productName": "MC Bot GUI",
+    "publish": null,
     "win": {
       "target": "nsis"
     },
