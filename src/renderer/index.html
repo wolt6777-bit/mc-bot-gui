@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<title>MC Bot GUI</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Dodaj bota</h2>
+      <form id="add-form">
+        <label>Nick
+          <input type="text" id="nick" placeholder="zaawo" required />
+        </label>
+        <label>Adres serwera (IP)
+          <input type="text" id="host" placeholder="np. localhost" required />
+        </label>
+        <label>Port
+          <input type="number" id="port" value="25565" />
+        </label>
+        <label>Wersja Minecraft
+          <select id="version">
+            <option value="1.21.1">1.21.1</option>
+            <option value="1.21.4">1.21.4</option>
+          </select>
+        </label>
+        <label>Autoryzacja (cracked / AuthMe)
+          <select id="authMode">
+            <option value="none">Brak</option>
+            <option value="register">/register [hasło] [hasło]</option>
+            <option value="login">/login [hasło]</option>
+          </select>
+        </label>
+        <label>Hasło
+          <input type="text" id="password" placeholder="hasło" />
+        </label>
+        <label>Ilość botów
+          <select id="count">
+            <option value="1">1</option>
+            <option value="3">3</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <button type="submit">Dołącz bota/boty</button>
+      </form>
+
+      <h2>Boty</h2>
+      <ul id="bot-list"></ul>
+    </aside>
+
+    <main class="panel">
+      <div id="no-bot-selected" class="empty-state">
+        Wybierz bota z listy po lewej, żeby zobaczyć konsolę i sterowanie.
+      </div>
+
+      <div id="bot-panel" class="hidden">
+        <div class="panel-header">
+          <h2 id="panel-title">Bot</h2>
+          <button id="remove-bot-btn" class="danger">Usuń bota</button>
+        </div>
+
+        <div class="console-area">
+          <div id="console-log" class="console-log"></div>
+          <form id="console-form" class="console-input-row">
+            <input type="text" id="console-input" placeholder="Wpisz komendę, np. /tp zaawo2" autocomplete="off" />
+            <button type="submit">Wyślij</button>
+          </form>
+        </div>
+
+        <div class="movement-area">
+          <h3>Sterowanie</h3>
+          <div class="dpad">
+            <button class="move-btn" data-dir="forward">W</button>
+            <div class="dpad-row">
+              <button class="move-btn" data-dir="left">A</button>
+              <button class="move-btn" data-dir="back">S</button>
+              <button class="move-btn" data-dir="right">D</button>
+            </div>
+            <button class="move-btn" data-dir="jump">Skok</button>
+          </div>
+          <p class="hint">Przytrzymaj przycisk, żeby bot się poruszał; puść, żeby się zatrzymał.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

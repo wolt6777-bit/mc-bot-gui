@@ -1,0 +1,31 @@
+{
+  "name": "mc-bot-gui",
+  "version": "1.0.0",
+  "description": "GUI do zarządzania botami Minecraft (mineflayer) z konsolą i sterowaniem WASD",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.local.mcbotgui",
+    "productName": "MC Bot GUI",
+    "win": {
+      "target": "nsis"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "dependencies": {
+    "mineflayer": "^4.25.0"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}
